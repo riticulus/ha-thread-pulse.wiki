@@ -10,6 +10,8 @@ All options are optional. They can be set in the visual card editor or in YAML.
 |---|---|---|
 | `height` | fills the available space, at least 450 px | Any CSS height, e.g. `600px`, `70vh` or `calc(100vh - 120px)` |
 | `language` | language of your Home Assistant profile | `en` (English) or `de` (German) |
+| `ambient` | `false` | [Ambient mode](Ambient-Mode) for wall tablets: only the mesh, dark *(from the next release after 1.3.0)* |
+| `ambient_motion` | `true` | In ambient mode: slow automatic zoom on or off *(from the next release)* |
 | `demo` | `false` | Show invented devices and simulated traffic instead of your network |
 
 ### Minimal card
@@ -52,6 +54,8 @@ The standalone page (installation option C) is configured with URL parameters:
 |---|---|---|
 | `demo` | `/local/thread-pulse.html?demo` | Demo mode with invented devices |
 | `lang` | `/local/thread-pulse.html?lang=de` | Force the language (`en`, `de`) |
+| `ambient` | `/local/thread-pulse.html?ambient` | [Ambient mode](Ambient-Mode) *(from the next release)* |
+| `still` | `/local/thread-pulse.html?ambient&still` | Ambient mode without the automatic zoom *(from the next release)* |
 | `v` | `/local/thread-pulse.html?v=3` | No function – raise it after an update so browsers load the new version |
 
 Parameters can be combined: `/local/thread-pulse.html?v=3&lang=en`.

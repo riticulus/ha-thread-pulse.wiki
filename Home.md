@@ -17,6 +17,7 @@
 | **Find weak spots** | Hints for weak parent signals, unstable connections and routers that lose power |
 | **Notice changes** | A change log of new parents, devices dropping out and coming back |
 | **Think in rooms** | Arrange the devices by Home Assistant area |
+| **Hang it on the wall** | Ambient mode: only the pulsing mesh, dark, for wall tablets *(next release)* |
 
 ## Where to start
 
@@ -34,6 +35,7 @@ Then explore the features:
 - [Room view](Room-View)
 - [Search](Search)
 - [The list below the map](The-List)
+- [Ambient mode](Ambient-Mode)
 - [Demo mode](Demo-Mode)
 
 Background and help:

@@ -14,6 +14,7 @@
 - [Room view](Room-View)
 - [Search](Search)
 - [The list](The-List)
+- [Ambient mode](Ambient-Mode)
 - [Demo mode](Demo-Mode)
 
 **Background**
