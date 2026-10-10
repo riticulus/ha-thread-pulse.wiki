@@ -63,7 +63,8 @@ Hover a line (desktop) to see its signal strength and – with traffic heat on �
 - **Zoom:** mouse wheel or pinch
 - **Move the map:** drag the background
 - **Move a device:** drag it (the layout adjusts)
-- **Back to the full view:** ↻ Reload
+- **Back to the full view:** double-click (or double-tap) on empty space – the whole mesh is centered and fitted to the screen *(available from the next release after 1.3.0; in 1.3.0 use ↻ Reload)*
+- **Zoom to a device:** double-click (or double-tap) it – it is centered in the part of the map that the detail panel does not cover *(from the next release)*
 
 ## Live ticker
 
