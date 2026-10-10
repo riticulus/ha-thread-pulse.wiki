@@ -1,0 +1,1 @@
+Thread Pulse · [MIT License](https://github.com/riticulus/ha-thread-pulse/blob/main/LICENSE) · This guide describes version 1.3.0 · [Report a problem](https://github.com/riticulus/ha-thread-pulse/issues)
