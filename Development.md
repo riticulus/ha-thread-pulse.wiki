@@ -93,7 +93,16 @@ A GitHub action runs on every pull request:
 - One branch and one pull request per issue (`feature/<number>-<name>`, `fix/<number>-<name>`); pull requests are squash-merged.
 - New entries go to `CHANGELOG.md` under *Unreleased*.
 - Between releases the version is `<last release>+dev`.
-- A release sets `VERSION` in `src/version.js`, moves the changelog section, gets a tag `vX.Y.Z` and a GitHub release **without attachments** – HACS would otherwise download the attachment instead of the card.
+
+## Releasing
+
+`tools/release.py` does the mechanical steps; the GitHub action *Release* creates the release.
+
+1. **Prepare:** on a branch `release/X.Y.Z` run `python3 tools/release.py prepare X.Y.Z` – sets `VERSION` in `src/version.js`, turns *Unreleased* into `[X.Y.Z] – <today>`, updates the compare links and builds. Open a pull request and merge it.
+2. **Tag:** `git tag -a vX.Y.Z <merge commit> -m "Thread Pulse X.Y.Z"` and `git push origin vX.Y.Z`. The action *Release* checks version, changelog and generated files (`tools/release.py check`) and the translations, then creates the GitHub release with the changelog section as notes (`tools/release.py notes`) – **never with attachments**, because HACS would download an attachment instead of `dist/`.
+3. **Back to development:** on a branch `chore/post-X.Y.Z` run `python3 tools/release.py dev` (`X.Y.Z+dev`), pull request, merge.
+
+Started by hand (*Actions → Release → Run workflow*), the action is a **dry run** by default: it checks and shows the release notes without creating anything.
 
 ## Adding a language
 
