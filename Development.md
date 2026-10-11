@@ -102,7 +102,7 @@ This wiki is generated from the folder [`docs/wiki`](https://github.com/riticulu
 
 - A pull request that changes behaviour also updates the pages in `docs/wiki/`. Between releases they describe the development version; the wiki keeps showing the latest release.
 - Links between pages are written as in the wiki: `[Room view](Room-View)`, `[Sound](Live-Data-Flow#sound)`, images as `images/<name>.png`. On GitHub's file view these links do not work – that is expected.
-- `the development version after 1.4.0` is replaced when publishing: *version X.Y.Z* for a release, *the development version after X.Y.Z* otherwise.
+- `version 1.5.0` is replaced when publishing: *version X.Y.Z* for a release, *the development version after X.Y.Z* otherwise.
 - `python3 tools/wiki.py check` checks that every linked page and image exists and that every image is used.
 - **Publishing:** after every release the action *Release* publishes `docs/wiki/` of the release tag to the wiki (`python3 tools/wiki.py publish`). By hand: *Actions → Wiki → Run workflow* (empty = the latest release, or a tag or branch).
 

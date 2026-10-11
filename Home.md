@@ -18,6 +18,7 @@
 | **Notice changes** | A change log of new parents, devices dropping out and coming back |
 | **Think in rooms** | Arrange the devices by Home Assistant area |
 | **Hear it** | Optional quiet tick for every message *(from version 1.4.0)* |
+| **Share it** | Save the map as an image, optionally anonymised – for documentation or a forum post *(from version 1.5.0)* |
 | **Hang it on the wall** | Ambient mode: only the pulsing mesh, dark, for wall tablets *(from version 1.4.0)* |
 
 ## Where to start
@@ -52,6 +53,6 @@ Background and help:
 - A user with **administrator** rights
 - Recommended: the **OpenThread Border Router** add-on
 
-This guide describes **the development version after 1.4.0**. The [changelog](https://github.com/riticulus/ha-thread-pulse/blob/main/CHANGELOG.md) lists what changed in each version.
+This guide describes **version 1.5.0**. The [changelog](https://github.com/riticulus/ha-thread-pulse/blob/main/CHANGELOG.md) lists what changed in each version.
 
 > This wiki is generated from the folder [`docs/wiki`](https://github.com/riticulus/ha-thread-pulse/tree/main/docs/wiki) of the repository and updated with every release. Changes made directly in the wiki are overwritten – please suggest corrections with a pull request or an [issue](https://github.com/riticulus/ha-thread-pulse/issues).
