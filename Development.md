@@ -86,4 +86,14 @@ A GitHub action runs on every pull request:
 
 ## Contributing
 
-Issues and pull requests are welcome. Please describe your setup (Home Assistant version, border router, number and type of devices) when reporting a problem.
+Issues and pull requests are welcome. GitHub offers forms that ask for the details needed:
+
+| Form | Label | For |
+|---|---|---|
+| [Bug report](https://github.com/riticulus/ha-thread-pulse/issues/new?template=bug_report.yml) | `bug` | Something does not work – asks for Thread Pulse and Home Assistant version, installation, border router, number of devices, browser, console errors |
+| [Feature request](https://github.com/riticulus/ha-thread-pulse/issues/new?template=feature_request.yml) | `New Feature` | New functionality |
+| [Translation correction](https://github.com/riticulus/ha-thread-pulse/issues/new?template=translation.yml) | `translation` | Wrong or unnatural texts in a language |
+
+Further labels: `enhancement` (restructuring, maintenance, improvements of existing parts) and `documentation`.
+
+Pull requests get a template with a short checklist: build, translation check, demo mode, real Home Assistant, changelog entry, documentation.
