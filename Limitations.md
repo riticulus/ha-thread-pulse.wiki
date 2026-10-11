@@ -11,6 +11,7 @@ Please read this before relying on what the map shows.
 
 ## Setup
 
+- **Matter devices on Wi-Fi / Ethernet** are shown as a separate group *(next release)*; their reachability is not part of the change log yet.
 - **Matter devices only.** Thread devices paired via HomeKit or other ecosystems appear at most as *other Thread router*; their traffic is not shown.
 - **Administrator rights** are required.
 - **Border router:** without the OpenThread Border Router add-on the border router can often not be identified, and messages are not animated. With several border routers (e.g. Home Assistant plus an Apple TV), messages may leave the mesh through another border router than the one shown.

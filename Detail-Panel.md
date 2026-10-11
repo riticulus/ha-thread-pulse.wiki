@@ -87,6 +87,18 @@ The values come from the OpenThread Border Router integration; without it, Threa
 
 **Other Thread routers** (grey, not Matter devices of Home Assistant) show their neighbours and a note that Home Assistant has no further data about them.
 
+## Matter devices on Wi-Fi / Ethernet
+
+*Available from the next release after 1.3.0.*
+
+Devices in the grey-blue column on the right use Wi-Fi or Ethernet instead of Thread. Their panel shows the live counter and response time, current values, restarts and device data, and for Wi-Fi devices a **Wi-Fi** section:
+
+| Row | Meaning |
+|---|---|
+| Signal | Wi-Fi signal strength as last reported by the device; good −60 dBm or better, medium down to −70 dBm, weak below |
+| Channel | Wi-Fi channel |
+| Standard | Wi-Fi standard, e.g. 802.11n |
+
 ## Open device in Home Assistant
 
 The button at the bottom opens the device page in Home Assistant (*Settings → Devices*).

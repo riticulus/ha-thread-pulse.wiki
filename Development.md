@@ -23,6 +23,7 @@ All source code is in `src/`, one file per topic. `build.py` assembles the files
 | `src/changes.js` | Change log |
 | `src/response.js` | Response time |
 | `src/battery.js` | Battery forecast |
+| `src/wifi.js` | Matter devices on Wi-Fi / Ethernet |
 | `src/sound.js` | Optional sound |
 | `src/demo.js` | Demo mode |
 | `src/ui.js` | List and legend, errors, loading, keyboard and click handling |
