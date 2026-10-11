@@ -65,6 +65,20 @@ Edit only the files in `src/`; never edit the generated files by hand.
 - Open `dist/thread-pulse.html?demo` in a browser (served from a local web server, e.g. `python3 -m http.server`) – no Home Assistant needed.
 - In Home Assistant: copy `thread-pulse.html` to `/config/www/` under another name and open it in an iframe card, or replace the card file of a manual installation.
 
+## Tests
+
+Browser tests run against the demo mode in headless Chrome – no Home Assistant needed. Details in [`tests/README.md`](https://github.com/riticulus/ha-thread-pulse/blob/main/tests/README.md).
+
+```bash
+python3 build.py
+pip install -r tests/requirements.txt      # websockets, Pillow
+node tests/check-i18n.js                   # translations complete
+python3 tests/smoke_test.py                # every feature, fails on JavaScript errors (~2 min, --quick ~1 min)
+python3 tests/visual_test.py               # centering after room view and double-click (pixel checks)
+```
+
+Changes to loading real data (`src/data.js`, the live subscription, border router or Wi-Fi data) still need a manual test in a real Home Assistant.
+
 ## Checks
 
 A GitHub action runs on every pull request:
