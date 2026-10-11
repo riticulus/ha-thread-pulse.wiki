@@ -79,7 +79,7 @@ On narrow screens (below 700 px) the legend starts hidden.
 
 Thread Pulse follows the language of your Home Assistant user profile. Supported are **English** and **German**, and from the next release after 1.3.0 also **French**, **Italian**, **Spanish** and **Dutch**; other languages fall back to English. Entity names come from Home Assistant; common English measurement names (e.g. *Active current*, *Voltage*) are translated in the live ticker and the detail panel.
 
-The French, Italian, Spanish and Dutch texts have not been checked by native speakers yet. Corrections are welcome – the texts are in [`src/i18n.js`](https://github.com/riticulus/ha-thread-pulse/blob/main/src/i18n.js).
+The French, Italian, Spanish and Dutch texts have not been checked by native speakers yet. Corrections are welcome – every language has its own file in [`src/i18n/`](https://github.com/riticulus/ha-thread-pulse/tree/main/src/i18n) (e.g. `fr.js`).
 
 ## Theme
 

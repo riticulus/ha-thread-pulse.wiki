@@ -7,7 +7,7 @@ All source code is in `src/`, one file per topic. `build.py` assembles the files
 | File | Content |
 |---|---|
 | `src/version.js` | Version number (`VERSION`) |
-| `src/i18n.js` | Texts in English and German, German names for common entity names |
+| `src/i18n/<lang>.js` | Texts, one file per language (`TEXT_XX`, and `NAMES_XX` for translations of common English entity names); `build.py` collects all files and builds `TEXT` and `LOCAL_NAMES` |
 | `src/styles.css` | Styles – becomes the constant `TP_CSS` |
 | `src/markup.html` | HTML skeleton – becomes the constant `TP_HTML` |
 | `src/core.js` | Start of `createThreadPulse(root, opts, host)` and the state shared by all parts |
@@ -32,7 +32,7 @@ All source code is in `src/`, one file per topic. `build.py` assembles the files
 
 ### How the parts fit together
 
-- `version.js` and `i18n.js` are top-level code.
+- `version.js` and the language files in `i18n/` are top-level code.
 - `core.js` opens the function `createThreadPulse()`. The files from `helpers.js` to `ambient.js` and finally `start.js` are placed **inside** this function, in the order listed in `build.py`; `build.py` adds the closing brace. That is why the feature files are not valid JavaScript on their own – they use the shared state (`network`, `nodeById`, `T` …) declared in `core.js` and the other parts.
 - Function declarations can be anywhere in these files. Code that runs immediately during start-up (not inside a function) must only use variables declared in an earlier file.
 - Lines starting with `//#` at the top of a file are notes for developers and are not copied into the output.
@@ -67,6 +67,7 @@ A GitHub action runs on every pull request:
 
 - **HACS validation** of the repository
 - **Build check:** `build.py` is run and the generated files must match `src/`
+- **Translations complete:** `node tests/check-i18n.js` – every language has the same keys as English
 - **Syntax check** of the card and the page
 
 ## Workflow
@@ -75,6 +76,13 @@ A GitHub action runs on every pull request:
 - New entries go to `CHANGELOG.md` under *Unreleased*.
 - Between releases the version is `<last release>+dev`.
 - A release sets `VERSION` in `src/version.js`, moves the changelog section, gets a tag `vX.Y.Z` and a GitHub release **without attachments** – HACS would otherwise download the attachment instead of the card.
+
+## Adding a language
+
+1. Copy `src/i18n/en.js` to `src/i18n/<code>.js` (two-letter code, e.g. `pt.js`) and rename `TEXT_EN` to `TEXT_PT`.
+2. Translate all values; optionally add `NAMES_PT` with translations of common English entity names (see `de.js`).
+3. Run `node tests/check-i18n.js` and `python3 build.py`.
+4. Add the language to the list in `src/card.js` (visual editor).
 
 ## Contributing
 
