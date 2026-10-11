@@ -87,12 +87,24 @@ A GitHub action runs on every pull request:
 - **Build check:** `build.py` is run and the generated files must match `src/`
 - **Translations complete:** `node tests/check-i18n.js` – every language has the same keys as English
 - **Syntax check** of the card and the page
+- **User guide:** `python3 tools/wiki.py check` – every page link and image in `docs/wiki/` exists
 
 ## Workflow
 
 - One branch and one pull request per issue (`feature/<number>-<name>`, `fix/<number>-<name>`); pull requests are squash-merged.
 - New entries go to `CHANGELOG.md` under *Unreleased*.
+- Documentation changes are part of the same pull request (see [User guide](#user-guide)).
 - Between releases the version is `<last release>+dev`.
+
+## User guide
+
+This wiki is generated from the folder [`docs/wiki`](https://github.com/riticulus/ha-thread-pulse/tree/main/docs/wiki) of the repository – one Markdown file per page, `_Sidebar.md`, `_Footer.md` and the screenshots in `docs/wiki/images/`. **Edit the files there, never in the wiki**: the next publish overwrites the wiki.
+
+- A pull request that changes behaviour also updates the pages in `docs/wiki/`. Between releases they describe the development version; the wiki keeps showing the latest release.
+- Links between pages are written as in the wiki: `[Room view](Room-View)`, `[Sound](Live-Data-Flow#sound)`, images as `images/<name>.png`. On GitHub's file view these links do not work – that is expected.
+- `the development version after 1.4.0` is replaced when publishing: *version X.Y.Z* for a release, *the development version after X.Y.Z* otherwise.
+- `python3 tools/wiki.py check` checks that every linked page and image exists and that every image is used.
+- **Publishing:** after every release the action *Release* publishes `docs/wiki/` of the release tag to the wiki (`python3 tools/wiki.py publish`). By hand: *Actions → Wiki → Run workflow* (empty = the latest release, or a tag or branch).
 
 ## Releasing
 
@@ -100,6 +112,7 @@ A GitHub action runs on every pull request:
 
 1. **Prepare:** on a branch `release/X.Y.Z` run `python3 tools/release.py prepare X.Y.Z` – sets `VERSION` in `src/version.js`, turns *Unreleased* into `[X.Y.Z] – <today>`, updates the compare links and builds. Open a pull request and merge it.
 2. **Tag:** `git tag -a vX.Y.Z <merge commit> -m "Thread Pulse X.Y.Z"` and `git push origin vX.Y.Z`. The action *Release* checks version, changelog and generated files (`tools/release.py check`) and the translations, then creates the GitHub release with the changelog section as notes (`tools/release.py notes`) – **never with attachments**, because HACS would download an attachment instead of `dist/`.
+   After the release the action publishes the user guide from the tag to the wiki.
 3. **Back to development:** on a branch `chore/post-X.Y.Z` run `python3 tools/release.py dev` (`X.Y.Z+dev`), pull request, merge.
 
 Started by hand (*Actions → Release → Run workflow*), the action is a **dry run** by default: it checks and shows the release notes without creating anything.
