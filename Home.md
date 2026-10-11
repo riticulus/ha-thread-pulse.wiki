@@ -13,12 +13,12 @@
 | **See the mesh** | Routers, battery devices, the border router and the signal strength of every link |
 | **Watch it live** | A dot travels along the route for every message to and from Home Assistant |
 | **Find the busy routes** | Links glow brighter the more traffic they carried in the last 10 minutes |
-| **Inspect a device** | Tap it for firmware, parent, neighbours, battery, stability counters, response time … – and the border router for the Thread network itself *(next release)* |
+| **Inspect a device** | Tap it for firmware, parent, neighbours, battery, stability counters, response time … – and the border router for the Thread network itself *(from version 1.4.0)* |
 | **Find weak spots** | Hints for weak parent signals, unstable connections and routers that lose power |
 | **Notice changes** | A change log of new parents, devices dropping out and coming back |
 | **Think in rooms** | Arrange the devices by Home Assistant area |
-| **Hear it** | Optional quiet tick for every message *(next release)* |
-| **Hang it on the wall** | Ambient mode: only the pulsing mesh, dark, for wall tablets *(next release)* |
+| **Hear it** | Optional quiet tick for every message *(from version 1.4.0)* |
+| **Hang it on the wall** | Ambient mode: only the pulsing mesh, dark, for wall tablets *(from version 1.4.0)* |
 
 ## Where to start
 
@@ -52,4 +52,4 @@ Background and help:
 - A user with **administrator** rights
 - Recommended: the **OpenThread Border Router** add-on
 
-This guide describes version **1.3.0**. The [changelog](https://github.com/riticulus/ha-thread-pulse/blob/main/CHANGELOG.md) lists what changed in each version.
+This guide describes version **1.4.0**. The [changelog](https://github.com/riticulus/ha-thread-pulse/blob/main/CHANGELOG.md) lists what changed in each version.

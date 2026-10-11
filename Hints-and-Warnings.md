@@ -53,7 +53,7 @@ The thresholds come from a real network of about 20 devices, where healthy devic
 
 ### Battery will soon be empty
 
-*From the next release after 1.3.0.*
+*From version 1.4.0.*
 
 **When:** the [battery forecast](Detail-Panel#battery) says the battery will probably be empty within **30 days**.
 

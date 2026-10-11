@@ -36,7 +36,7 @@ The device's main entities from Home Assistant (no diagnostic or configuration e
 
 Battery level (from the battery entity in Home Assistant) and battery type as reported by the device (e.g. *AAA*, *CR2450*).
 
-**Forecast** *(from the next release after 1.3.0)*: an estimate of when the battery will be empty, e.g. *empty in about 10 months · based on 46 days, −3.7 % per month*.
+**Forecast** *(from version 1.4.0)*: an estimate of when the battery will be empty, e.g. *empty in about 10 months · based on 46 days, −3.7 % per month*.
 
 - Calculated from Home Assistant's **long-term statistics** (daily average of the battery level, kept permanently) over up to 120 days, as a straight-line trend.
 - After a **battery change** (the level jumps up), only the values since the change are used.
@@ -72,7 +72,7 @@ Manufacturer, model, firmware version, hardware version and area.
 
 ## Border router and other Thread routers
 
-*Available from the next release after 1.3.0.*
+*Available from version 1.4.0.*
 
 Tap the **border router** to see the Thread network and the border router itself:
 
@@ -89,7 +89,7 @@ The values come from the OpenThread Border Router integration; without it, Threa
 
 ## Matter devices on Wi-Fi / Ethernet
 
-*Available from the next release after 1.3.0.*
+*Available from version 1.4.0.*
 
 Devices in the grey-blue column on the right use Wi-Fi or Ethernet instead of Thread. Their panel shows the live counter and response time, current values, restarts and device data, and for Wi-Fi devices a **Wi-Fi** section:
 

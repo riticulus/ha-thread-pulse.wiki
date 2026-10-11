@@ -9,10 +9,10 @@ All options are optional. They can be set in the visual card editor or in YAML.
 | Option | Default | Description |
 |---|---|---|
 | `height` | fills the available space, at least 450 px | Any CSS height, e.g. `600px`, `70vh` or `calc(100vh - 120px)` |
-| `language` | language of your Home Assistant profile | `en` (English), `de` (German); from the next release after 1.3.0 also `fr` (French), `it` (Italian), `es` (Spanish), `nl` (Dutch) |
-| `show_wifi` | `true` | Show Matter devices on Wi-Fi / Ethernet as a separate group *(from the next release after 1.3.0)* |
-| `ambient` | `false` | [Ambient mode](Ambient-Mode) for wall tablets: only the mesh, dark *(from the next release after 1.3.0)* |
-| `ambient_motion` | `true` | In ambient mode: slow automatic zoom on or off *(from the next release)* |
+| `language` | language of your Home Assistant profile | `en` (English), `de` (German); from version 1.4.0 also `fr` (French), `it` (Italian), `es` (Spanish), `nl` (Dutch) |
+| `show_wifi` | `true` | Show Matter devices on Wi-Fi / Ethernet as a separate group *(from version 1.4.0)* |
+| `ambient` | `false` | [Ambient mode](Ambient-Mode) for wall tablets: only the mesh, dark *(from version 1.4.0)* |
+| `ambient_motion` | `true` | In ambient mode: slow automatic zoom on or off *(from version 1.4.0)* |
 | `demo` | `false` | Show invented devices and simulated traffic instead of your network |
 
 ### Minimal card
@@ -54,10 +54,10 @@ The standalone page (installation option C) is configured with URL parameters:
 | Parameter | Example | Description |
 |---|---|---|
 | `demo` | `/local/thread-pulse.html?demo` | Demo mode with invented devices |
-| `lang` | `/local/thread-pulse.html?lang=de` | Force the language (`en`, `de`; next release also `fr`, `it`, `es`, `nl`) |
-| `ambient` | `/local/thread-pulse.html?ambient` | [Ambient mode](Ambient-Mode) *(from the next release)* |
-| `still` | `/local/thread-pulse.html?ambient&still` | Ambient mode without the automatic zoom *(from the next release)* |
-| `nowifi` | `/local/thread-pulse.html?nowifi` | Hide Matter devices on Wi-Fi / Ethernet *(from the next release)* |
+| `lang` | `/local/thread-pulse.html?lang=de` | Force the language (`en`, `de`, `fr`, `it`, `es`, `nl` – the last four from version 1.4.0) |
+| `ambient` | `/local/thread-pulse.html?ambient` | [Ambient mode](Ambient-Mode) *(from version 1.4.0)* |
+| `still` | `/local/thread-pulse.html?ambient&still` | Ambient mode without the automatic zoom *(from version 1.4.0)* |
+| `nowifi` | `/local/thread-pulse.html?nowifi` | Hide Matter devices on Wi-Fi / Ethernet *(from version 1.4.0)* |
 | `v` | `/local/thread-pulse.html?v=3` | No function – raise it after an update so browsers load the new version |
 
 Parameters can be combined: `/local/thread-pulse.html?v=3&lang=en`.
@@ -79,7 +79,7 @@ On narrow screens (below 700 px) the legend starts hidden.
 
 ## Language
 
-Thread Pulse follows the language of your Home Assistant user profile. Supported are **English** and **German**, and from the next release after 1.3.0 also **French**, **Italian**, **Spanish** and **Dutch**; other languages fall back to English. Entity names come from Home Assistant; common English measurement names (e.g. *Active current*, *Voltage*) are translated in the live ticker and the detail panel.
+Thread Pulse follows the language of your Home Assistant user profile. Supported are **English** and **German**, and from version 1.4.0 also **French**, **Italian**, **Spanish** and **Dutch**; other languages fall back to English. Entity names come from Home Assistant; common English measurement names (e.g. *Active current*, *Voltage*) are translated in the live ticker and the detail panel.
 
 The French, Italian, Spanish and Dutch texts have not been checked by native speakers yet. Corrections are welcome – every language has its own file in [`src/i18n/`](https://github.com/riticulus/ha-thread-pulse/tree/main/src/i18n) (e.g. `fr.js`).
 

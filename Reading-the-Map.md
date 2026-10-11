@@ -13,7 +13,7 @@
 | **⏸ Pause live / ▶ Resume live** | Stop or restart the [live animation](Live-Data-Flow). Counting continues while paused |
 | **≋ Traffic / Traffic off** | Switch the [traffic heat](Live-Data-Flow#traffic-heat) on or off |
 | **⌂ Rooms / Rooms off** | Switch the [room view](Room-View) on or off |
-| **🔇 Sound / 🔊 Sound off** | Switch the [sound](Live-Data-Flow#sound) on or off; while it is on, a volume slider appears next to it *(from the next release after 1.3.0)* |
+| **🔇 Sound / 🔊 Sound off** | Switch the [sound](Live-Data-Flow#sound) on or off; while it is on, a volume slider appears next to it *(from version 1.4.0)* |
 | **ⓘ Legend** | Show or hide the colour legend |
 | **🔍 Find device or room** | [Search](Search) |
 | Status line | Time of the last update, number of devices, version |
@@ -31,10 +31,10 @@ The **colour** shows the role in the Thread network:
 | Light blue | **End device on mains** | Mains-powered device that does not forward right now (it can become a router if needed) |
 | Green, small | **Battery device** | Sleepy end device; it talks only through its *parent* router |
 | Grey | **Not reachable** | Home Assistant currently reports the device as unavailable |
-| Grey-blue, in a column on the right *(next release after 1.3.0)* | **Matter on Wi-Fi / Ethernet** | A Matter device that is not on Thread. Not part of the mesh, so it has no links; its messages are counted but not animated |
+| Grey-blue, in a column on the right *(from version 1.4.0)* | **Matter on Wi-Fi / Ethernet** | A Matter device that is not on Thread. Not part of the mesh, so it has no links; its messages are counted but not animated |
 | Grey with router icon | **Other Thread router** | A Thread router that is not a Matter device of Home Assistant, e.g. an Apple TV, a HomePod or a Google Nest device |
 
-Hover a device (desktop) to see its name and role; tap or click it to open the [detail panel](Detail-Panel). From the next release after 1.3.0 this also works for the border router and other Thread routers.
+Hover a device (desktop) to see its name and role; tap or click it to open the [detail panel](Detail-Panel). From version 1.4.0 this also works for the border router and other Thread routers.
 
 ## Links (lines)
 
@@ -65,8 +65,8 @@ Hover a line (desktop) to see its signal strength and – with traffic heat on �
 - **Zoom:** mouse wheel or pinch
 - **Move the map:** drag the background
 - **Move a device:** drag it (the layout adjusts)
-- **Back to the full view:** double-click (or double-tap) on empty space – the whole mesh is centered and fitted to the screen *(available from the next release after 1.3.0; in 1.3.0 use ↻ Reload)*
-- **Zoom to a device:** double-click (or double-tap) it – it is centered in the part of the map that the detail panel does not cover *(from the next release)*
+- **Back to the full view:** double-click (or double-tap) on empty space – the whole mesh is centered and fitted to the screen *(from version 1.4.0; in older versions use ↻ Reload)*
+- **Zoom to a device:** double-click (or double-tap) it – it is centered in the part of the map that the detail panel does not cover *(from version 1.4.0)*
 
 ## Live ticker
 

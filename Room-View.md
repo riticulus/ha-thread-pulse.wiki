@@ -22,7 +22,7 @@ The choice is remembered by the browser.
 - Assign an area to every Thread device in Home Assistant (*Settings → Devices*) to get a useful room view.
 - The room view uses the area of the **device**, not of individual entities.
 - While the room view is on, the automatic layout (physics) is paused. You can still drag devices by hand.
-- Double-click on empty space fits all rooms to the screen *(from the next release after 1.3.0)*.
+- Double-click on empty space fits all rooms to the screen *(from version 1.4.0)*.
 
 ## Limitations
 

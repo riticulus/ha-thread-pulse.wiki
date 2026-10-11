@@ -1,6 +1,6 @@
 # Ambient mode
 
-*Available from the next release after 1.3.0.*
+*Available from version 1.4.0.*
 
 The ambient mode turns Thread Pulse into a calm, always-on display for a **wall tablet**: only the pulsing mesh, on a dark background – no toolbar, legend, list or ticker.
 

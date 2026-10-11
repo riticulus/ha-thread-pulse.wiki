@@ -46,7 +46,7 @@ The box in the bottom left of the map shows:
 
 ## Sound
 
-*Available from the next release after 1.3.0.*
+*Available from version 1.4.0.*
 
 **🔇 Sound** in the toolbar plays a short, quiet tick for every animated message:
 
