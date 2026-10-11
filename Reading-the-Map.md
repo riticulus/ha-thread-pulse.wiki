@@ -33,7 +33,7 @@ The **colour** shows the role in the Thread network:
 | Grey | **Not reachable** | Home Assistant currently reports the device as unavailable |
 | Grey with router icon | **Other Thread router** | A Thread router that is not a Matter device of Home Assistant, e.g. an Apple TV, a HomePod or a Google Nest device |
 
-Hover a device (desktop) to see its name and role; tap or click it to open the [detail panel](Detail-Panel).
+Hover a device (desktop) to see its name and role; tap or click it to open the [detail panel](Detail-Panel). From the next release after 1.3.0 this also works for the border router and other Thread routers.
 
 ## Links (lines)
 

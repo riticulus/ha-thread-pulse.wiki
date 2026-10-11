@@ -13,7 +13,7 @@
 | **See the mesh** | Routers, battery devices, the border router and the signal strength of every link |
 | **Watch it live** | A dot travels along the route for every message to and from Home Assistant |
 | **Find the busy routes** | Links glow brighter the more traffic they carried in the last 10 minutes |
-| **Inspect a device** | Tap it for firmware, parent, neighbours, battery, stability counters, response time … |
+| **Inspect a device** | Tap it for firmware, parent, neighbours, battery, stability counters, response time … – and the border router for the Thread network itself *(next release)* |
 | **Find weak spots** | Hints for weak parent signals, unstable connections and routers that lose power |
 | **Notice changes** | A change log of new parents, devices dropping out and coming back |
 | **Think in rooms** | Arrange the devices by Home Assistant area |

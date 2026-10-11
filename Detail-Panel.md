@@ -62,6 +62,23 @@ These values are what the device last reported to Home Assistant and may be outd
 
 Manufacturer, model, firmware version, hardware version and area.
 
+## Border router and other Thread routers
+
+*Available from the next release after 1.3.0.*
+
+Tap the **border router** to see the Thread network and the border router itself:
+
+| Section | Content |
+|---|---|
+| Live · Messages through it | Every animated message passes the border router: total, last minute, last hour, last message |
+| Thread network | Network name, channel, PAN ID, extended PAN ID, routers in the mesh (*n of max. 32* – Thread allows at most 32 routers), Thread devices, leader router |
+| Border router | Type (*OpenThread Border Router (add-on)*), Thread address, border agent ID, the Thread networks known to Home Assistant (the preferred one is marked) |
+| Thread | Neighbours and children (battery devices using the border router as parent) with signal strength |
+
+The values come from the OpenThread Border Router integration; without it, Thread Pulse uses what the Matter devices report. The **network key is never shown**.
+
+**Other Thread routers** (grey, not Matter devices of Home Assistant) show their neighbours and a note that Home Assistant has no further data about them.
+
 ## Open device in Home Assistant
 
 The button at the bottom opens the device page in Home Assistant (*Settings → Devices*).
