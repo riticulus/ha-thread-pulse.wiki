@@ -22,6 +22,7 @@ All source code is in `src/`, one file per topic. `build.py` assembles the files
 | `src/search.js` | Search |
 | `src/changes.js` | Change log |
 | `src/response.js` | Response time |
+| `src/sound.js` | Optional sound |
 | `src/demo.js` | Demo mode |
 | `src/ui.js` | List and legend, errors, loading, keyboard and click handling |
 | `src/ambient.js` | Ambient mode |

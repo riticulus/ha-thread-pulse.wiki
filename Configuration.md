@@ -70,6 +70,7 @@ Some choices are remembered per browser (and per Home Assistant address), not pe
 | Legend shown or hidden | ⓘ Legend |
 | Traffic heat on or off | ≋ Traffic |
 | Room view on or off | ⌂ Rooms |
+| Sound on or off, volume | 🔇 Sound |
 | Change log entries | – |
 
 On narrow screens (below 700 px) the legend starts hidden.

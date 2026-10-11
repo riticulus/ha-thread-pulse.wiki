@@ -44,6 +44,23 @@ The box in the bottom left of the map shows:
 
 **⏸ Pause live** stops the animation (useful when the map gets busy). The counters for each device and the traffic heat keep counting in the background. **▶ Resume live** starts the animation again.
 
+## Sound
+
+*Available from the next release after 1.3.0.*
+
+**🔇 Sound** in the toolbar plays a short, quiet tick for every animated message:
+
+- **high** tone – a message to Home Assistant
+- **low** tone – a command from Home Assistant
+
+While sound is on, a **volume slider** appears next to the button (moving it plays a preview tick). Both settings are remembered by the browser.
+
+- Sound is **off by default**.
+- Browsers only allow sound after you clicked or tapped the page. If you left sound on, it starts with your first tap after opening the page.
+- To keep it pleasant in a busy network, there are at least 0.15 seconds between two ticks and at most 5 ticks per second – not every message gets its own tick.
+- While live is paused, there is no sound.
+- The ambient mode has no toolbar and therefore no sound.
+
 ## Traffic heat
 
 With **≋ Traffic** on (default), every link glows **wider and brighter** the more messages travelled over it in the **last 10 minutes**. The glow is drawn underneath the link, so the signal colour stays visible. Busy routes of your mesh stand out immediately – typically the links between the border router and the devices that report most often (plugs with power metering).
