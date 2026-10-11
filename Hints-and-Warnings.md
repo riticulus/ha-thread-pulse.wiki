@@ -51,6 +51,14 @@ The thresholds come from a real network of about 20 devices, where healthy devic
 
 **Suggestion:** another router in between would connect it better.
 
+### Battery will soon be empty
+
+*From the next release after 1.3.0.*
+
+**When:** the [battery forecast](Detail-Panel#battery) says the battery will probably be empty within **30 days**.
+
+**Suggestion:** keep a replacement ready. It is an estimate based on the trend of the last weeks.
+
 ### Responds slowly
 
 **When:** the [response time](Response-Time) median is **1 second or more** over at least **3 commands**.

@@ -36,6 +36,14 @@ The device's main entities from Home Assistant (no diagnostic or configuration e
 
 Battery level (from the battery entity in Home Assistant) and battery type as reported by the device (e.g. *AAA*, *CR2450*).
 
+**Forecast** *(from the next release after 1.3.0)*: an estimate of when the battery will be empty, e.g. *empty in about 10 months · based on 46 days, −3.7 % per month*.
+
+- Calculated from Home Assistant's **long-term statistics** (daily average of the battery level, kept permanently) over up to 120 days, as a straight-line trend.
+- After a **battery change** (the level jumps up), only the values since the change are used.
+- *Not enough data yet* – fewer than 14 days of statistics (e.g. a newly added device).
+- *No measurable drop* – the level has hardly changed (common for new batteries and coin cells).
+- It is an **estimate**: many batteries stay almost full for a long time and then drop quickly, and some devices report the level in coarse steps.
+
 ## Thread
 
 | Row | Meaning |
