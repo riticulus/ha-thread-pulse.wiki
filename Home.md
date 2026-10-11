@@ -53,6 +53,6 @@ Background and help:
 - A user with **administrator** rights
 - Recommended: the **OpenThread Border Router** add-on
 
-This guide describes **version 1.5.1**. The [changelog](https://github.com/riticulus/ha-thread-pulse/blob/main/CHANGELOG.md) lists what changed in each version.
+This guide describes **version 1.5.2**. The [changelog](https://github.com/riticulus/ha-thread-pulse/blob/main/CHANGELOG.md) lists what changed in each version.
 
 > This wiki is generated from the folder [`docs/wiki`](https://github.com/riticulus/ha-thread-pulse/tree/main/docs/wiki) of the repository and updated with every release. Changes made directly in the wiki are overwritten – please suggest corrections with a pull request or an [issue](https://github.com/riticulus/ha-thread-pulse/issues).
