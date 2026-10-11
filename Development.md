@@ -8,11 +8,12 @@ All source code is in `src/`, one file per topic. `build.py` assembles the files
 |---|---|
 | `src/version.js` | Version number (`VERSION`) |
 | `src/i18n/<lang>.js` | Texts, one file per language (`TEXT_XX`, and `NAMES_XX` for translations of common English entity names); `build.py` collects all files and builds `TEXT` and `LOCAL_NAMES` |
-| `src/styles.css` | Styles – becomes the constant `TP_CSS` |
+| `src/icons.js` | Device icons: path data of Material Design Icons (top level) |
+| `src/styles.css` | Styles – becomes the constant `TP_CSS`; semantic colours come from `COLORS` as CSS variables (`--c-good`, `--c-medium`, `--c-weak`, `--c-warn`, `--c-hint`) |
 | `src/markup.html` | HTML skeleton – becomes the constant `TP_HTML` |
 | `src/core.js` | Start of `createThreadPulse(root, opts, host)` and the state shared by all parts |
 | `src/prefs.js` | Settings remembered by the browser: one table of keys, types and defaults; `prefs.get / set / remove` (first of the parts) |
-| `src/helpers.js` | Colours, signal quality, icons, theme, connection to Home Assistant, language |
+| `src/helpers.js` | `COLORS` (all colours in one place), signal quality, icon images, theme, connection to Home Assistant, language |
 | `src/data.js` | Loading the data from Home Assistant (registries, cached Matter diagnostics, border router) |
 | `src/graph.js` | Building and drawing the map, the list below it |
 | `src/live.js` | Routing tables, path calculation, animated messages, ticker, subscription to Home Assistant events |
@@ -35,7 +36,7 @@ All source code is in `src/`, one file per topic. `build.py` assembles the files
 
 ### How the parts fit together
 
-- `version.js` and the language files in `i18n/` are top-level code.
+- `version.js`, the language files in `i18n/` and `icons.js` are top-level code.
 - `core.js` opens the function `createThreadPulse()`. The files from `prefs.js` to `ambient.js` and finally `start.js` are placed **inside** this function, in the order listed in `build.py`; `build.py` adds the closing brace. That is why the feature files are not valid JavaScript on their own – they use the shared state (`network`, `nodeById`, `T` …) declared in `core.js` and the other parts.
 - Function declarations can be anywhere in these files. Code that runs immediately during start-up (not inside a function) must only use variables declared in an earlier file.
 - Lines starting with `//#` at the top of a file are notes for developers and are not copied into the output.
