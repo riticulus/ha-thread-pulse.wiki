@@ -50,7 +50,7 @@ HACS shows new releases as an update like for any other card. Install it and rel
 ## C) Standalone page in an iframe
 
 1. Download **Source code (zip)** of the [latest release](https://github.com/riticulus/ha-thread-pulse/releases/latest) and unpack it.
-2. Copy these two files from the **top folder** into `/config/www/`:
+2. Copy these two files from the **`dist` folder** into `/config/www/` (up to version 1.4.0 they were in the top folder):
    - `thread-pulse.html`
    - `thread-pulse-vis-network.js`
 3. Add a full-screen view with a webpage (iframe) card:

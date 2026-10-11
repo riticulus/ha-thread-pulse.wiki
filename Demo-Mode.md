@@ -8,7 +8,7 @@ The demo mode shows **invented devices** and **simulated traffic**. It is useful
 |---|---|
 | Dashboard card | Card option `demo: true` (or *Demo mode* in the visual editor) |
 | Standalone page in Home Assistant | `/local/thread-pulse.html?demo` |
-| Without Home Assistant | Open `thread-pulse.html?demo` from the release download in a browser (the file `thread-pulse-vis-network.js` must be next to it) |
+| Without Home Assistant | Open `dist/thread-pulse.html?demo` from the release download (*Source code (zip)*) in a browser – the file `thread-pulse-vis-network.js` is next to it in the same folder (up to version 1.4.0 both were in the top folder) |
 
 Add `&lang=de` (page) or `language: de` (card) for German.
 

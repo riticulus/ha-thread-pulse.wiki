@@ -46,9 +46,9 @@ All source code is in `src/`, one file per topic. `build.py` assembles the files
 
 | File | Content |
 |---|---|
-| `thread-pulse.html` | Standalone page |
+| `dist/thread-pulse.html` | Standalone page |
 | `dist/ha-thread-pulse.js` | Dashboard card (HACS file) |
-| `dist/thread-pulse-vis-network.js`, `thread-pulse-vis-network.js` | Graph library (vis-network 9.1.9, unmodified, readable build) |
+| `dist/thread-pulse-vis-network.js` | Graph library (vis-network 9.1.9, unmodified, readable build) – **not generated**, the only copy in the repository; the card and the page load it from the same folder |
 
 Never edit the generated files by hand.
 
@@ -62,7 +62,7 @@ Edit only the files in `src/`; never edit the generated files by hand.
 
 ## Trying changes
 
-- Open `thread-pulse.html?demo` in a browser (served from a local web server, e.g. `python3 -m http.server`) – no Home Assistant needed.
+- Open `dist/thread-pulse.html?demo` in a browser (served from a local web server, e.g. `python3 -m http.server`) – no Home Assistant needed.
 - In Home Assistant: copy `thread-pulse.html` to `/config/www/` under another name and open it in an iframe card, or replace the card file of a manual installation.
 
 ## Checks
