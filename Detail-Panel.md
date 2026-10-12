@@ -4,7 +4,7 @@ Tap or click a device on the map to open its detail panel. On wide screens it op
 
 ![Detail panel](images/detail-panel.png)
 
-**Close it** with **×**, by tapping empty space on the map, or with the **Esc** key. You can also open it from the [list](The-List) (device names are links) and with **Enter** in the [search](Search).
+**Close it** with **×**, by tapping empty space on the map, or with the **Esc** key. You can also open it from the [network panel](The-List) (device names are links) and with **Enter** in the [search](Search).
 
 The panel updates itself every 5 seconds while it is open.
 
@@ -44,6 +44,8 @@ Battery level (from the battery entity in Home Assistant) and battery type as re
 - *No measurable drop* – the level has hardly changed (common for new batteries and coin cells).
 - It is an **estimate**: many batteries stay almost full for a long time and then drop quickly, and some devices report the level in coarse steps.
 
+**Trend** *(from version 1.6.0)*: a small chart of the battery level over the **last 7 days** – the hourly average from Home Assistant's statistics, so it is complete even for times when no Thread Pulse page was open. The dashed line marks 20 %. See [trends](#trends).
+
 ## Thread
 
 | Row | Meaning |
@@ -55,6 +57,36 @@ Battery level (from the battery entity in Home Assistant) and battery type as re
 | Address | Extended Thread address of the device |
 
 These values are what the device last reported to Home Assistant and may be outdated.
+
+## If this router fails
+
+*From version 1.6.0.* In the panel of every router (not the border router) – an **estimate** of what would happen if this router went offline:
+
+- **Devices that use it as parent**, each with what it could do:
+  - *can switch to Kitchen plug (−62 dBm)* – a mains device that already has another router in reach (from its own neighbour table, −85 dBm or better)
+  - *battery device – other routers in reach are not reported* – battery devices only report their parent, so it is unknown whether another router can reach them
+  - *no other router in reach known*
+- **Cut off from the border router:** routers that only reach the border router through this router, and the devices that use them. Calculated from the links between routers; needs a known border router (OpenThread Border Router add-on).
+- *Nothing depends on it alone* when every device and router has another path.
+
+**Show affected devices on the map** marks them (like the [search](Search)); *Show all* on the map ends it.
+
+It is based on the last reported neighbour tables. Thread repairs itself: devices look for a new parent, possibly one that is not in their current table – so it says what is **at risk**, not what will certainly happen. The [network panel](The-List) lists all routers by how many devices depend on them (tab *Links*).
+
+## Trends
+
+*From version 1.6.0.* Below the Thread section, a small chart shows the signal over the **last 7 days**:
+
+- **Battery and end devices:** the signal to their parent (*Signal to the parent · 7 days*)
+- **Routers:** the best link to another router (*Best link to a router · 7 days*)
+
+Below each chart the latest value is shown. **Hover over the chart or tap it** to see the value of that hour, e.g. *Mon, 08:00 · −62 dBm · good*. The thin vertical lines mark midnight; the dashed line marks −80 dBm (weak).
+
+**Where the signal history comes from:** Home Assistant does not keep the Thread signal, so Thread Pulse records it itself – at every load and every automatic check (every 5 minutes) **while a page is open**, averaged per hour. **Gaps** in the line are hours in which no page was open; the note below the chart says how many of the 168 hours are covered. The history starts when you install this version.
+
+The history is stored **in Home Assistant, per user** (frontend user data, about 30–40 KB for 20 devices), written at most every 15 minutes – so a wall tablet that is always open fills the history for your phone too. If Home Assistant refuses to store it, it is kept in the browser. Older than 7 days is removed.
+
+The battery chart is in the [battery section](#battery).
 
 ## Stability
 
@@ -70,6 +102,16 @@ These values are what the device last reported to Home Assistant and may be outd
 
 Manufacturer, model, firmware version, hardware version and area.
 
+**Update** *(from version 1.6.0)*: the firmware update state that Home Assistant knows for the device – *up to date*, *1.4.0 available*, *1.4.0 available – skipped* (skipped in Home Assistant) or *installing 1.4.0 · 40 %*. Updates are installed in Home Assistant, not in Thread Pulse.
+
+## Connected systems
+
+*From version 1.6.0.* A Matter device can be controlled by several systems at the same time (Matter *fabrics*): Home Assistant, Apple Home, Google Home, Amazon Alexa … This section shows how many systems the device is connected to and which ones, e.g. *Apple Keychain* and *Home Assistant (Open Home Foundation) · this Home Assistant*.
+
+- *Apple Keychain* is the connection an iPhone keeps after it was used to add a Matter device – also if the device was then shared with Home Assistant only.
+- The number is known right away; the list of systems is loaded when the panel is opened (Home Assistant may ask the device, which takes a moment – battery devices can take longer).
+- Connections are removed on the device page in Home Assistant, not in Thread Pulse.
+
 ## Border router and other Thread routers
 
 *Available from version 1.4.0.*
@@ -80,6 +122,7 @@ Tap the **border router** to see the Thread network and the border router itself
 |---|---|
 | Live · Messages through it | Every animated message passes the border router: total, last minute, last hour, last message |
 | Thread network | Network name, channel, PAN ID, extended PAN ID, routers in the mesh (*n of max. 32* – Thread allows at most 32 routers), Thread devices, leader router |
+| Mesh health | The [mesh health](Mesh-Health) grade with its factors *(from version 1.6.0)* |
 | Border router | Type (*OpenThread Border Router (add-on)*); manufacturer, model, name and Thread version as announced on the network *(from version 1.5.0)*; Thread address, border agent ID, the Thread networks known to Home Assistant (the preferred one is marked) |
 | Thread | Neighbours and children (battery devices using the border router as parent) with signal strength |
 

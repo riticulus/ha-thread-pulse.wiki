@@ -15,18 +15,28 @@ All source code is in `src/`, one file per topic. `build.py` assembles the files
 | `src/prefs.js` | Settings remembered by the browser: one table of keys, types and defaults; `prefs.get / set / remove` (first of the parts) |
 | `src/helpers.js` | `COLORS` (all colours in one place), signal quality, icon images, theme, connection to Home Assistant, language |
 | `src/data.js` | Loading the data from Home Assistant (registries, cached Matter diagnostics, border router) |
-| `src/graph.js` | Building and drawing the map, the list below it |
+| `src/graph.js` | Building and drawing the map |
+| `src/tabs.js` | Network panel below the map (tabs) |
+| `src/routers.js` | Names of other border routers from Home Assistant's border router discovery |
 | `src/live.js` | Routing tables, path calculation, animated messages, ticker, subscription to Home Assistant events |
 | `src/heat.js` | Traffic heat |
 | `src/rooms.js` | Room view |
 | `src/panel.js` | Badges and detail panel |
+| `src/identify.js` | Identify button in the detail panel |
 | `src/hints.js` | Weak-spot hints |
+| `src/health.js` | Mesh health grade and its factors |
+| `src/whatif.js` | What if a router fails |
 | `src/search.js` | Search |
 | `src/changes.js` | Change log |
 | `src/response.js` | Response time |
 | `src/battery.js` | Battery forecast |
+| `src/trends.js` | Trends (signal and battery, 7 days) |
+| `src/firmware.js` | Firmware overview and update badge |
+| `src/fabrics.js` | Connected systems (Matter fabrics) |
 | `src/wifi.js` | Matter devices on Wi-Fi / Ethernet |
 | `src/sound.js` | Optional sound |
+| `src/export.js` | Saving the map as an image |
+| `src/report.js` | Text report for forums |
 | `src/demo.js` | Demo mode |
 | `src/ui.js` | List and legend, errors, loading, keyboard and click handling |
 | `src/ambient.js` | Ambient mode |
@@ -95,6 +105,7 @@ A GitHub action runs on every pull request:
 - New entries go to `CHANGELOG.md` under *Unreleased*.
 - Documentation changes are part of the same pull request (see [User guide](#user-guide)).
 - Between releases the version is `<last release>+dev`.
+- `main` and the hotfix branches `release/<major>.<minor>.x` are **protected** (repository rule set): changes only through a pull request, the checks *Build output is up to date* and *HACS validation* must pass, no force push, no deletion. Administrators can merge a pull request without the checks in an emergency; direct pushes are refused for everyone.
 
 ## User guide
 
@@ -102,7 +113,7 @@ This wiki is generated from the folder [`docs/wiki`](https://github.com/riticulu
 
 - A pull request that changes behaviour also updates the pages in `docs/wiki/`. Between releases they describe the development version; the wiki keeps showing the latest release.
 - Links between pages are written as in the wiki: `[Room view](Room-View)`, `[Sound](Live-Data-Flow#sound)`, images as `images/<name>.png`. On GitHub's file view these links do not work – that is expected.
-- `version 1.5.2` is replaced when publishing: *version X.Y.Z* for a release, *the development version after X.Y.Z* otherwise.
+- `version 1.6.0` is replaced when publishing: *version X.Y.Z* for a release, *the development version after X.Y.Z* otherwise.
 - `python3 tools/wiki.py check` checks that every linked page and image exists and that every image is used.
 - **Publishing:** after every release the action *Release* publishes `docs/wiki/` of the release tag to the wiki (`python3 tools/wiki.py publish`). By hand: *Actions → Wiki → Run workflow* (empty = the latest release, or a tag or branch).
 
@@ -116,6 +127,17 @@ This wiki is generated from the folder [`docs/wiki`](https://github.com/riticulu
 3. **Back to development:** on a branch `chore/post-X.Y.Z` run `python3 tools/release.py dev` (`X.Y.Z+dev`), pull request, merge.
 
 Started by hand (*Actions → Release → Run workflow*), the action is a **dry run** by default: it checks and shows the release notes without creating anything.
+
+### Hotfix releases
+
+When `main` already contains unreleased features and a bug needs a quick release (e.g. 1.5.2):
+
+1. Branch `release/X.Y.x` from the last release tag (once per minor version; it stays for later hotfixes): `git checkout -b release/1.5.x v1.5.1^{commit}` and push it.
+2. Fix on a branch from `release/X.Y.x`, pull request **into `release/X.Y.x`**, merge.
+3. Branch `release/X.Y.Z` from `release/X.Y.x`, `python3 tools/release.py prepare X.Y.Z`, pull request into `release/X.Y.x`, merge, tag the merge commit `vX.Y.Z` – the action *Release* creates the release and publishes the wiki from that tag.
+4. Bring the fix into `main` with a pull request: cherry-pick the fix, add the `[X.Y.Z]` changelog section and its compare link, set the version to `X.Y.Z+dev`, rebuild.
+
+Do not open a pull request from `release/X.Y.x` into `main` – the changes are already there (step 4).
 
 ## Adding a language
 
