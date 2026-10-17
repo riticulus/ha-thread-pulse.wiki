@@ -1,16 +1,32 @@
 # Detail panel
 
-Tap or click a device on the map to open its detail panel. On wide screens it opens on the right, on narrow screens it slides up from the bottom.
+Tap or click a device on the map to open its detail panel. It takes the place of the [network panel](The-List) in the column next to the map; on narrow screens (e.g. a phone) that column is below the map *(from version 1.7.0; before, the panel opened over the map)*.
 
-![Detail panel](images/detail-panel.png)
+<img src="images/battery-device-1-status.png" alt="Detail panel of a battery device: warnings, key numbers, diagnosis, hints" width="380">
 
-**Close it** with **×**, by tapping empty space on the map, or with the **Esc** key. You can also open it from the [network panel](The-List) (device names are links) and with **Enter** in the [search](Search).
+**Close it** with **‹ Network** above the name, by tapping empty space on the map, or with the **Esc** key – the network panel comes back. You can also open it from the [network panel](The-List) (device names are links) and with **Enter** in the [search](Search).
+
+## Layout *(from version 1.7.0)*
+
+At the top: the name, the [warnings](Hints-and-Warnings) and a row of **key numbers** – signal in dBm (to the parent, for routers the best link to another router), messages in the last hour, battery level (or restarts for devices without a battery) and, for routers, the number of children. Below them the sections are grouped in three **tabs**; the tab you chose stays selected when you open another device:
+
+| Tab | Sections |
+|---|---|
+| **Status** | Hints, current values, battery, stability |
+| **Connection** | Live counters, Thread, trends, *If this router fails* |
+| **Device** | Device data, connected systems, identify, open in Home Assistant |
+
+The border router, other Thread routers and Wi-Fi / Ethernet devices keep one list without tabs.
 
 The panel updates itself every 5 seconds while it is open.
 
 ## Header
 
 Icon, name, role in the Thread network and Home Assistant area. *NOT REACHABLE* is added when Home Assistant reports the device as unavailable.
+
+## Diagnosis *(from version 1.7.0)*
+
+For a device that is **not reachable**, dropped out in the last days, or has warnings, the tab *Status* starts with a **Diagnosis**: the likely causes found in the data, each marked **Likely** or **Possible** and with what to do next. Checked in this order: drop-outs in the [change log](Change-Log), signal to the parent, the parent being unreachable or losing power, the device losing power itself, unstable connection, battery level and [forecast](#battery), [radio channel](Radio-Channels) overlap, and whether the device is in another Thread network than the others. If nothing fits, it says so and suggests checking the device itself. It is a rule of thumb from the reported data, not a measurement. The [text report](Text-Report) lists the diagnosis of unreachable devices too.
 
 ## Warnings and hints
 
@@ -48,6 +64,8 @@ Battery level (from the battery entity in Home Assistant) and battery type as re
 
 ## Thread
 
+<img src="images/battery-device-2-link.png" alt="Tab Connection: live counters, Thread data and the signal trend" width="380">
+
 | Row | Meaning |
 |---|---|
 | Role | Router, Router (leader), End device, End device (can become router), Sleepy end device |
@@ -59,6 +77,8 @@ Battery level (from the battery entity in Home Assistant) and battery type as re
 These values are what the device last reported to Home Assistant and may be outdated.
 
 ## If this router fails
+
+<img src="images/router-2-link.png" alt="Tab Connection of a router: neighbours, best router link and what happens if it fails" width="380">
 
 *From version 1.6.0.* In the panel of every router (not the border router) – an **estimate** of what would happen if this router went offline:
 
@@ -100,6 +120,8 @@ The battery chart is in the [battery section](#battery).
 
 ## Device
 
+<img src="images/battery-device-3-device.png" alt="Tab Device: device data, connected systems, identify" width="380">
+
 Manufacturer, model, firmware version, hardware version and area.
 
 **Update** *(from version 1.6.0)*: the firmware update state that Home Assistant knows for the device – *up to date*, *1.4.0 available*, *1.4.0 available – skipped* (skipped in Home Assistant) or *installing 1.4.0 · 40 %*. Updates are installed in Home Assistant, not in Thread Pulse.
@@ -123,6 +145,7 @@ Tap the **border router** to see the Thread network and the border router itself
 | Live · Messages through it | Every animated message passes the border router: total, last minute, last hour, last message |
 | Thread network | Network name, channel, PAN ID, extended PAN ID, routers in the mesh (*n of max. 32* – Thread allows at most 32 routers), Thread devices, leader router |
 | Mesh health | The [mesh health](Mesh-Health) grade with its factors *(from version 1.6.0)* |
+| Radio channels | Thread, Zigbee and Wi-Fi channels and their overlaps – see [Radio channels](Radio-Channels) *(from version 1.7.0)* |
 | Border router | Type (*OpenThread Border Router (add-on)*); manufacturer, model, name and Thread version as announced on the network *(from version 1.5.0)*; Thread address, border agent ID, the Thread networks known to Home Assistant (the preferred one is marked) |
 | Thread | Neighbours and children (battery devices using the border router as parent) with signal strength |
 

@@ -1,12 +1,14 @@
-# Network panel (below the map)
+# Network panel
 
-**📊 Network** in the toolbar opens a panel below the map with everything about the network, in **tabs**. The blue number on the button is the number of warnings and hints. The panel is hidden by default to leave more room for the map; whether it is open and which tab you chose is remembered by the browser.
+The column next to the map shows everything about the network, in **tabs**. The tab *Hints* shows the number of warnings and hints. Which tab you chose is remembered by the browser. While a device is selected, its [detail panel](Detail-Panel) takes the place of the network panel; **‹ Network** brings it back. On narrow screens (e.g. a phone) the column is below the map; the handle at its top makes it taller or lower again.
 
-*From version 1.6.0.* Up to version 1.5.2 the button is called **☰ Show list** and the panel is one long list with all sections below each other.
+*From version 1.7.0.* In version 1.6.0 the panel is below the map and opens with **📊 Network** in the toolbar; up to version 1.5.2 the button is called **☰ Show list** and the panel is one long list with all sections below each other.
 
 ![Network panel](images/list.png)
 
 ## Overview
+
+<img src="images/network-1-overview.png" alt="Tab Overview: mesh health and the most important hints" width="380">
 
 - The **[mesh health](Mesh-Health)** grade as a large card. Only the factors that need checking (orange, red) are shown; the others are folded into one line, e.g. *4 factors ok* – tap it to see them.
 - **Most important:** the first three warnings and hints, warnings first, with *All n hints →* to the hints tab.
@@ -14,9 +16,13 @@
 
 ## Hints
 
+<img src="images/network-2-hints.png" alt="Tab Hints: all warnings and hints" width="380">
+
 All [warnings and hints](Hints-and-Warnings) of all devices: **⚠ warnings first** (red), then **ℹ hints** (blue) – the same as in the [detail panels](Detail-Panel). The tab shows how many there are. Device names are links to their detail panel.
 
 ## Devices
+
+<img src="images/network-3-devices.png" alt="Tab Devices: device table, most messages, firmware" width="380">
 
 One table with every device:
 
@@ -28,11 +34,20 @@ One table with every device:
 | Signal | Signal to the parent; for routers the best link to another router. Colours as on the map; **\*** = measured only by the device itself, unreliable |
 | Firmware | Installed version; **→ 1.4.0** in orange when an update is available or being installed |
 
+| Msgs/h | Messages of the device in the last hour (reports and commands) *(from version 1.7.0)* |
+
 - **Sort:** tap a column header (tap again to reverse).
 - **Filter:** *All*, *Routers*, *Mains*, *Battery*, *Wi-Fi* – with the number of devices.
-- Below the table: the **firmware** overview – devices with an update (available, skipped or being installed) and models whose devices run **different firmware versions**, e.g. *MYGGBETT door/window sensor: 1.0.9 (4) · 1.1.4 (Front door)*.
+- Below the table: **Most messages in the last hour** *(from version 1.7.0)* – the ten devices that sent or received the most messages, with a bar and the split **↑** reports to Home Assistant / **↓** commands from Home Assistant. Tap a name to open the device.
+  - Reports of the hour before the page was opened come from Home Assistant's **history** (each state change counts; changes of several entities within 0.4 s count as one radio message, like the live counter). Commands are not in the history – they only count since the page was opened.
+  - **Plugs that measure power report every few seconds** – several hundred to a thousand messages an hour are normal for them. Battery devices normally send a few to about 20 an hour.
+- Below that: the **firmware** overview – devices with an update (available, skipped or being installed) and models whose devices run **different firmware versions**, e.g. *MYGGBETT door/window sensor: 1.0.9 (4) · 1.1.4 (Front door)*.
 
 ## Links
+
+<img src="images/network-4-links.png" alt="Tab Links: radio channels, weak links, routers the mesh depends on" width="380">
+
+**Radio channels** *(from version 1.7.0)*: Thread, Zigbee and Wi-Fi channels on one frequency axis, overlaps in red with a suggestion – see [Radio channels](Radio-Channels).
 
 - **Weak links between routers** (below −80 dBm), weakest first
 - **Weak signal to the parent** (below −80 dBm)
@@ -42,6 +57,8 @@ One table with every device:
 **Tap a link** to show both devices on the map: all other devices fade out, as with the [search](Search). A small note on the map (*2 marked · Show all*) ends it; so does **Esc** or a new search. *No weak links* when all links are −80 dBm or better.
 
 ## Changes
+
+<img src="images/network-5-changes.png" alt="Tab Changes: the change log" width="380">
 
 The [change log](Change-Log): latest changes with time, device and what changed. *Clear list* empties it. The tab shows how many entries are **new since you last looked** at it.
 

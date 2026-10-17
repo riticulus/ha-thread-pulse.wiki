@@ -10,6 +10,7 @@
 - [Detail panel](Detail-Panel)
 - [Hints and warnings](Hints-and-Warnings)
 - [Mesh health](Mesh-Health)
+- [Radio channels](Radio-Channels)
 - [Response time](Response-Time)
 - [Change log](Change-Log)
 - [Offline notification](Offline-Notification)
@@ -18,6 +19,7 @@
 - [Saving an image](Saving-an-Image)
 - [Text report](Text-Report)
 - [Network panel](The-List)
+- [Device card](Device-Card)
 - [Ambient mode](Ambient-Mode)
 - [Demo mode](Demo-Mode)
 
