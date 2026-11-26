@@ -18,7 +18,8 @@ All source code is in `src/`, one ES module per topic. [esbuild](https://esbuild
 | `src/graph.js` | Building and drawing the map |
 | `src/tabs.js` | Network panel (tabs) |
 | `src/layout.js` | Inspector column: tabbed device panel with key numbers, sheet below the map on narrow cards |
-| `src/routers.js` | Names of other border routers from Home Assistant's border router discovery |
+| `src/routers.js` | Routers that are not Matter devices: names from Home Assistant's border router discovery and the card option `routers`, which one is the border router |
+| `src/routercfg.js` | Card option `routers`: reading and checking the entries – shared by `routers.js` and the shells |
 | `src/live.js` | Routing tables, path calculation, animated messages, ticker, subscription to Home Assistant events |
 | `src/heat.js` | Traffic heat |
 | `src/chatty.js` | Chattiest devices (messages per hour) |
@@ -147,7 +148,7 @@ This wiki is generated from the folder [`docs/wiki`](https://github.com/riticulu
 
 - A pull request that changes behaviour also updates the pages in `docs/wiki/`. Between releases they describe the development version; the wiki keeps showing the latest release.
 - Links between pages are written as in the wiki: `[Room view](Room-View)`, `[Sound](Live-Data-Flow#sound)`, images as `images/<name>.png`. On GitHub's file view these links do not work – that is expected.
-- `version 1.7.1` is replaced when publishing: *version X.Y.Z* for a release, *the development version after X.Y.Z* otherwise.
+- `version 1.8.0` is replaced when publishing: *version X.Y.Z* for a release, *the development version after X.Y.Z* otherwise.
 - `python3 tools/wiki.py check` checks that every linked page and image exists and that every image is used.
 - **Publishing:** after every release the action *Release* publishes `docs/wiki/` of the release tag to the wiki (`python3 tools/wiki.py publish`). By hand: *Actions → Wiki → Run workflow* (empty = the latest release, or a tag or branch).
 
