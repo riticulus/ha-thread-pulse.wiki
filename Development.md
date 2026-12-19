@@ -51,6 +51,7 @@ All source code is in `src/`, one ES module per topic. [esbuild](https://esbuild
 | `src/start.js` | Start-up and the public API (`destroy`, `theme`) |
 | `src/standalone.js`, `src/standalone.html` | Shell of the standalone page (iframe): reads URL parameters; the HTML is the template the bundle is placed in |
 | `src/card.js` | Shell of the dashboard card `custom:thread-pulse-card`: options, visual editor, loading the graph library |
+| `src/strategy.js` | Dashboard strategy `custom:thread-pulse` (#160): a dashboard with the map as a full page; in the same file as the card |
 
 ### How the parts fit together
 
@@ -148,7 +149,7 @@ This wiki is generated from the folder [`docs/wiki`](https://github.com/riticulu
 
 - A pull request that changes behaviour also updates the pages in `docs/wiki/`. Between releases they describe the development version; the wiki keeps showing the latest release.
 - Links between pages are written as in the wiki: `[Room view](Room-View)`, `[Sound](Live-Data-Flow#sound)`, images as `images/<name>.png`. On GitHub's file view these links do not work – that is expected.
-- `version 1.8.0` is replaced when publishing: *version X.Y.Z* for a release, *the development version after X.Y.Z* otherwise.
+- `version 1.8.1` is replaced when publishing: *version X.Y.Z* for a release, *the development version after X.Y.Z* otherwise.
 - `python3 tools/wiki.py check` checks that every linked page and image exists and that every image is used.
 - **Publishing:** after every release the action *Release* publishes `docs/wiki/` of the release tag to the wiki (`python3 tools/wiki.py publish`). By hand: *Actions → Wiki → Run workflow* (empty = the latest release, or a tag or branch).
 
